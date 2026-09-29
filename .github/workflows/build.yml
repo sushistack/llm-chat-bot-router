@@ -20,11 +20,14 @@ jobs:
       - name: Install web-ext
         run: npm install --global web-ext
 
+      - name: Test
+        run: node --test test.mjs
+
       - name: Lint
-        run: web-ext lint --source-dir=. --warnings-as-errors=false
+        run: web-ext lint --source-dir=. --ignore-files=test.mjs --warnings-as-errors=false
 
       - name: Build
-        run: web-ext build --source-dir=. --artifacts-dir=./web-ext-artifacts --overwrite-dest
+        run: web-ext build --source-dir=. --ignore-files=test.mjs --artifacts-dir=./web-ext-artifacts --overwrite-dest
 
       - name: Upload XPI
         uses: actions/upload-artifact@v4

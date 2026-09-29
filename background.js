@@ -1,4 +1,14 @@
 const DYNAMIC_RULE_ID = 100;
+// Keep in sync with condition.requestDomains in rules/frame_unblock.json.
+const LLM_HOSTS = [
+  "chat.deepseek.com",
+  "claude.ai",
+  "grok.com",
+  "gemini.google.com",
+  "chatgpt.com",
+  "chat.qwen.ai",
+];
+const LLM_URLS = LLM_HOSTS.map(h => `*://${h}/*`);
 const STRIP_HEADERS = ["x-frame-options", "content-security-policy", "content-security-policy-report-only"];
 
 // ── Approach 1: declarativeNetRequest dynamic rule ────────────────────────────
@@ -13,6 +23,7 @@ browser.declarativeNetRequest.updateDynamicRules({
       responseHeaders: STRIP_HEADERS.map(h => ({ header: h, operation: "remove" })),
     },
     condition: {
+      requestDomains: LLM_HOSTS,
       resourceTypes: ["sub_frame"],
     },
   }],
@@ -38,7 +49,7 @@ if (browser.webRequest && browser.webRequest.onBeforeSendHeaders) {
       );
       return { requestHeaders: headers };
     },
-    { urls: ["<all_urls>"], types: ["sub_frame"] },
+    { urls: LLM_URLS, types: ["sub_frame"] },
     ["blocking", "requestHeaders"]
   );
 }
@@ -57,7 +68,7 @@ if (browser.webRequest && browser.webRequest.onHeadersReceived) {
       }
       return { responseHeaders: headers };
     },
-    { urls: ["<all_urls>"], types: ["sub_frame"] },
+    { urls: LLM_URLS, types: ["sub_frame"] },
     ["blocking", "responseHeaders"]
   );
   console.log("[llm-router] webRequest listener active");
