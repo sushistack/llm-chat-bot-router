@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
   "description": "__MSG_extensionDescription__",
-  "version": "0.3.16",
+  "version": "0.3.17",
   "default_locale": "en",
   "background": {
     "service_worker": "background.js",
@@ -37,12 +37,6 @@
       "matches": ["https://claude.ai/*"],
       "js": ["content_scripts/claude_frame_spoof.js"],
       "run_at": "document_start",
-      "all_frames": true
-    },
-{
-      "matches": ["https://claude.ai/*"],
-      "js": ["content_scripts/claude_sidebar.js"],
-      "run_at": "document_end",
       "all_frames": true
     }
   ],
